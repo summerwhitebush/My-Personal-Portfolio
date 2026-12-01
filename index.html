@@ -3,19 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Summer's Cybersecurity Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Summer | Python Developer Portfolio</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <nav>
-    <div class="logo">Summer's Cybersecurity Portfolio </div>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-</header>
+
+    <!-- Header / Navigation -->
+    <header>
+        <nav>
+            <div class="logo">Summer.dev</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Hi, I'm <span>Summer</span></h1>
+        <p>Software Developer specializing in Python, Pygame, and Interactive Applications.</p>
+        <a href="#projects" class="btn">View My Work</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <h2>About Me</h2>
+        <p>I build modular Python applications, arcade defender games, and data visualizers. Passionate about clean code, game mechanics, and bringing software ideas to life.</p>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+        <h2>Skills</h2>
+        <div class="skills-grid">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Pygame</span>
+            <span class="skill-tag">Turtle Graphics</span>
+            <span class="skill-tag">Git & GitHub</span>
+            <span class="skill-tag">HTML & CSS</span>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <h2>Projects</h2>
+        <div class="projects-grid">
+            
+            <!-- Project 1: Neon Citadel -->
+            <div class="project-card">
+                <h3>Neon Citadel</h3>
+                <p>A modular 2D arcade defender game built with Pygame-CE featuring custom rectangle collision detection, continuous keyboard input, and smooth game loops.</p>
+                <div class="tags"><span class="tag">Python</span> <span class="tag">Pygame</span></div>
+            </div>
+
+            <!-- Project 2: Irma Visualizer -->
+            <div class="project-card">
+                <h3>Hurricane Irma Visualizer</h3>
+                <p>Data visualization tool using Python's turtle graphics module to plot storm coordinates and dynamically color-code hurricane intensities from CSV datasets.</p>
+                <div class="tags"><span class="tag">Python</span> <span class="tag">Turtle</span> <span class="tag">CSV Data</span></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Summer. Built with Python & GitHub Pages.</p>
+    </footer>
+
 </body>
+</html>
