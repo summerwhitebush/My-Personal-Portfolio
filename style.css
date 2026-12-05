@@ -1,4 +1,4 @@
-/* Color Variables & Dark Pink Theme Setup */
+
 :root {
     --bg-color: #160b14;       
     --card-bg: #241221;        
@@ -168,59 +168,75 @@ nav a:hover {
     font-size: 0.9rem;
 }
 
-/* Education, Experience & Certifications */
-.timeline-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+/* Education & Certifications Cards */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
     margin-top: 1.5rem;
 }
 
-.timeline-item {
+.info-card {
     background: var(--card-bg);
     padding: 1.5rem;
     border-radius: 8px;
     border: 1px solid var(--border-color);
-    border-left: 3px solid var(--accent);
     transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.timeline-item:hover {
-    transform: translateY(-2px);
+.info-card:hover {
+    transform: translateY(-3px);
     border-color: var(--accent);
 }
 
-.timeline-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 0.35rem;
+.card-meta {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
 }
 
-.timeline-header h3 {
-    margin: 0;
-    color: var(--accent);
+.info-card h3 {
+    margin: 0 0 0.35rem 0;
+    color: var(--text-color);
     font-size: 1.15rem;
 }
 
-.timeline-date {
+.card-subtitle {
+    margin: 0 0 0.85rem 0;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+.info-card p:last-child {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+
+/* Experience Card Details */
+.exp-meta {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 0.85rem;
     color: var(--text-muted);
+    margin-top: 0;
+    margin-bottom: 1rem;
 }
 
-.timeline-subtitle {
-    margin: 0 0 0.75rem 0;
-    font-weight: 600;
-    color: var(--text-color);
+.exp-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    color: var(--text-muted);
     font-size: 0.95rem;
 }
 
-.timeline-item p:last-child {
+.exp-list li {
+    margin-bottom: 0.45rem;
+}
+
+.exp-list li:last-child {
     margin-bottom: 0;
-    font-size: 0.95rem;
 }
 
 /* Projects Grid */
@@ -317,34 +333,43 @@ nav a:hover {
     margin-bottom: 2.5rem;
 }
 
-.contact-list {
-    border-top: 1px solid var(--border-color);
+.contact-box-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
 }
 
-.contact-row {
+.contact-box-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.15rem 0.25rem;
-    border-bottom: 1px solid var(--border-color);
+    width: 100%;
+    box-sizing: border-box;
+    padding: 1.15rem 1.35rem;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
     text-decoration: none;
-    color: var(--text-muted);
+    color: var(--text-color);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 1rem;
-    transition: color 0.2s ease, padding-left 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.contact-row:hover {
+.contact-box-row:hover {
+    border-color: var(--accent);
+    background-color: rgba(244, 114, 182, 0.08);
     color: var(--accent);
-    padding-left: 0.6rem;
+    transform: translateY(-2px);
 }
 
-.contact-arrow {
+.contact-box-arrow {
+    color: var(--accent);
     transition: transform 0.2s ease;
 }
 
-.contact-row:hover .contact-arrow {
-    transform: translateX(4px);
+.contact-box-row:hover .contact-box-arrow {
+    transform: translateX(5px);
 }
 
 .contact-email-footer {
