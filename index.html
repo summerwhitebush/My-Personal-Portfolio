@@ -7,8 +7,13 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- Scroll Progress Bar -->
-    <div id="scroll-progress"></div>
+<!-- Scroll Progress Bar with Star & Lock -->
+    <div id="scroll-progress-track" aria-hidden="true">
+        <div id="scroll-progress">
+            <span id="progress-star">✦</span>
+        </div>
+        <span id="progress-lock">🔒</span>
+    </div>
 
     <!-- Header / Navigation -->
     <header>
@@ -186,11 +191,21 @@
         <p>© 2026 Summer. Built and Maintained by Summer using HTML/CSS and Github Pages ♡</p>
     </footer>
 <script>
+        const progressBar = document.getElementById("scroll-progress");
+        const progressLock = document.getElementById("progress-lock");
+
         window.addEventListener("scroll", () => {
             const scrollTop = window.scrollY;
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-            document.getElementById("scroll-progress").style.width = progress + "%";
+            const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+            progressBar.style.width = progress + "%";
+
+            if (progress >= 99) {
+                progressLock.classList.add("unlocked");
+            } else {
+                progressLock.classList.remove("unlocked");
+            }
         });
     </script>
 
