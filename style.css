@@ -447,3 +447,25 @@ footer {
     border-color: var(--accent);
     box-shadow: 0 0 14px rgba(244, 114, 182, 0.75);
 }
+/* Cursor Sparkle Trail */
+.cursor-sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 150;
+    color: var(--accent);
+    text-shadow: 0 0 8px rgba(244, 114, 182, 0.75);
+    transform: translate(-50%, -50%);
+    user-select: none;
+    animation: sparkleFade 0.7s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.7) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -120%) scale(1.25) rotate(35deg);
+    }
+}

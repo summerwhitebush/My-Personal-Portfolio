@@ -193,6 +193,7 @@
         <p>© 2026 Summer. Built and Maintained by Summer using HTML/CSS and Github Pages ♡</p>
     </footer>
 <script>
+        
         const progressBar = document.getElementById("scroll-progress");
         const progressLock = document.getElementById("progress-lock");
 
@@ -208,6 +209,35 @@
             } else {
                 progressLock.classList.remove("unlocked");
             }
+        });
+
+        
+        const sparkles = ["✦", "✧", "⋆", "✨"];
+        let lastSparkleTime = 0;
+
+        window.addEventListener("mousemove", (e) => {
+            const now = Date.now();
+            if (now - lastSparkleTime < 45) return;
+            lastSparkleTime = now;
+
+            const sparkle = document.createElement("span");
+            sparkle.className = "cursor-sparkle";
+            sparkle.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+            sparkle.setAttribute("aria-hidden", "true");
+
+            const offsetX = (Math.random() - 0.5) * 22;
+            const offsetY = (Math.random() - 0.5) * 22;
+            const size = 0.75 + Math.random() * 0.65;
+
+            sparkle.style.left = e.clientX + offsetX + "px";
+            sparkle.style.top = e.clientY + offsetY + "px";
+            sparkle.style.fontSize = size + "rem";
+
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 700);
         });
     </script>
 
