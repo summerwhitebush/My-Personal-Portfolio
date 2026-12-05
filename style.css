@@ -397,3 +397,14 @@ footer {
     margin-top: 4rem;
     font-size: 0.9rem;
 }
+/* Scroll Progress Bar */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background-color: var(--accent);
+    z-index: 200;
+    transition: width 0.08s ease-out;
+}

@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
 
     <!-- Header / Navigation -->
     <header>
@@ -62,7 +64,7 @@
         <div class="cards-grid">
             <div class="info-card">
                 <span class="card-meta">2026 - Present</span>
-                <h3>Cybersecurity</h3>
+                <h3>Bachelor of Science in Cybersecurity</h3>
                 <p class="card-subtitle">Temple University • Philadelphia, PA</p>
                 <p>Honors student taking cybersecurity related courses. Secretary for Hackers Organization of Temple University (HOoT) starting in Spring 2027.</p>
             </div>
@@ -157,7 +159,7 @@
     <!-- Contact Section -->
     <section id="contact" class="section contact-section">
         <h2 class="contact-heading">say hi</h2>
-        <p class="contact-intro">Always happy to talk about Python projects or new opportunities. Email is the fastest way to reach me.</p>
+        <p class="contact-intro">Always happy to talk about projects or new opportunities. Email is the fastest way to reach me.</p>
 
         <div class="contact-box-list">
             <a href="mailto:summer.whitebush@gmail.com?subject=Portfolio%20Inquiry" class="contact-box-row">
@@ -181,8 +183,16 @@
 
     <!-- Footer -->
     <footer>
-        <p>© 2026 Summer. Built with Python & GitHub Pages.</p>
+        <p>© 2026 Summer. Built and Maintained by Summer using HTML/CSS and Github Pages ♡</p>
     </footer>
+<script>
+        window.addEventListener("scroll", () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById("scroll-progress").style.width = progress + "%";
+        });
+    </script>
 
 </body>
 </html>
