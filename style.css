@@ -1,11 +1,11 @@
 /* Color Variables & Dark Pink Theme Setup */
 :root {
-    --bg-color: #160b14;      
-    --card-bg: #241221;        
-    --accent: #f472b6;         
-    --text-color: #fdf2f8;     
-    --text-muted: #d8b4fe;     
-    --border-color: #4a2040;   
+    --bg-color: #160b14;       /* Deep plum-charcoal background */
+    --card-bg: #241221;        /* Rich dark berry card background */
+    --accent: #f472b6;         /* Bright rose-pink highlights & buttons */
+    --text-color: #fdf2f8;     /* Soft blush-white primary text */
+    --text-muted: #d8b4fe;     /* Muted lavender-pink secondary text */
+    --border-color: #4a2040;   /* Subtle magenta-tinted borders */
 }
 
 body {
@@ -170,6 +170,7 @@ nav a:hover {
 /* Tech Tags inside Cards */
 .tags {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
 }
 
@@ -180,6 +181,28 @@ nav a:hover {
     border-radius: 4px;
     font-size: 0.8rem;
     font-weight: 500;
+}
+
+/* Project Card Buttons */
+.project-btn {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background-color: transparent;
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.project-btn:hover {
+    background-color: var(--accent);
+    color: var(--bg-color);
+    transform: translateY(-2px);
 }
 
 /* Footer */
