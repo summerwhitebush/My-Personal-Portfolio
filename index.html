@@ -193,10 +193,32 @@
         <p>© 2026 Summer. Built and Maintained by Summer using HTML/CSS and Github Pages ♡</p>
     </footer>
 <script>
-        
         const progressBar = document.getElementById("scroll-progress");
         const progressLock = document.getElementById("progress-lock");
+        const secretBanner = document.getElementById("secret-banner");
+        const sparkles = ["✦", "✧", "⋆", "✨"];
+        let lastSparkleTime = 0;
 
+        // Helper to spawn a sparkle at any (x, y) screen coordinate
+        function spawnSparkle(x, y) {
+            const sparkle = document.createElement("span");
+            sparkle.className = "cursor-sparkle";
+            sparkle.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+            sparkle.setAttribute("aria-hidden", "true");
+
+            const offsetX = (Math.random() - 0.5) * 26;
+            const offsetY = (Math.random() - 0.5) * 26;
+            const size = 0.8 + Math.random() * 0.7;
+
+            sparkle.style.left = x + offsetX + "px";
+            sparkle.style.top = y + offsetY + "px";
+            sparkle.style.fontSize = size + "rem";
+
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 700);
+        }
+
+        // 1. Scroll progress + unlock at 100%
         window.addEventListener("scroll", () => {
             const scrollTop = window.scrollY;
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -206,39 +228,69 @@
 
             if (progress >= 99) {
                 progressLock.classList.add("unlocked");
+                progressLock.firstChild.textContent = "🔓 ";
             } else {
-                progressLock.classList.remove("unlocked");
+                progressLock.classList.remove("unlocked", "show-note");
+                progressLock.firstChild.textContent = "🔒 ";
             }
         });
 
-        
-        const sparkles = ["✦", "✧", "⋆", "✨"];
-        let lastSparkleTime = 0;
+        // Toggle cheeky sign-off note when clicking the unlocked lock
+        progressLock.addEventListener("click", () => {
+            if (progressLock.classList.contains("unlocked")) {
+                progressLock.classList.toggle("show-note");
+            }
+        });
 
+        // 2. Cursor sparkle trail
         window.addEventListener("mousemove", (e) => {
             const now = Date.now();
             if (now - lastSparkleTime < 45) return;
             lastSparkleTime = now;
+            spawnSparkle(e.clientX, e.clientY);
+        });
 
-            const sparkle = document.createElement("span");
-            sparkle.className = "cursor-sparkle";
-            sparkle.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
-            sparkle.setAttribute("aria-hidden", "true");
+        // 3. Konami Code Easter Egg (↑ ↑ ↓ ↓ ← → ← → B A)
+        const konamiSequence = [
+            "ArrowUp", "ArrowUp",
+            "ArrowDown", "ArrowDown",
+            "ArrowLeft", "ArrowRight",
+            "ArrowLeft", "ArrowRight",
+            "b", "a"
+        ];
+        let konamiIndex = 0;
 
-            const offsetX = (Math.random() - 0.5) * 22;
-            const offsetY = (Math.random() - 0.5) * 22;
-            const size = 0.75 + Math.random() * 0.65;
+        window.addEventListener("keydown", (e) => {
+            const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
 
-            sparkle.style.left = e.clientX + offsetX + "px";
-            sparkle.style.top = e.clientY + offsetY + "px";
-            sparkle.style.fontSize = size + "rem";
+            if (key === konamiSequence[konamiIndex]) {
+                konamiIndex++;
 
-            document.body.appendChild(sparkle);
+                if (konamiIndex === konamiSequence.length) {
+                    konamiIndex = 0;
+                    triggerKonamiCelebration();
+                }
+            } else {
+                konamiIndex = key === konamiSequence[0] ? 1 : 0;
+            }
+        });
+
+        function triggerKonamiCelebration() {
+            secretBanner.classList.add("active");
+
+            // Burst 30 sparkles across the screen
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    spawnSparkle(x, y);
+                }, i * 35);
+            }
 
             setTimeout(() => {
-                sparkle.remove();
-            }, 700);
-        });
+                secretBanner.classList.remove("active");
+            }, 4000);
+        }
     </script>
 
 </body>
