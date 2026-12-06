@@ -7,12 +7,21 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- Scroll Progress Bar with Star & Lock -->
-    <div id="scroll-progress-track" aria-hidden="true">
+
+    <!-- Scroll Progress Bar with Star & Interactive Lock -->
+    <div id="scroll-progress-track">
         <div id="scroll-progress">
-            <span id="progress-star">✦</span>
+            <span id="progress-star" aria-hidden="true">✦</span>
         </div>
-        <span id="progress-lock">🔒</span>
+        <button type="button" id="progress-lock" aria-label="Scroll progress lock">
+            🔒
+            <span id="lock-tooltip">You made it to the bottom! No hidden boss fight down here.</span>
+        </button>
+    </div>
+
+    <!-- Secret Konami Code Banner -->
+    <div id="secret-banner" role="status" aria-live="polite">
+        ✦ Secret dev mode unlocked: +100 style points! ✦
     </div>
 
     <!-- Header / Navigation -->
@@ -44,9 +53,9 @@
     <!-- About Section -->
     <section id="about" class="section">
         <h2>About Me</h2>
-        <p>I grew up in the Philadelphia area. Wasn’t the best experience because I knew there was more for me out there. Growing up, I stayed on top of my work, receiving various awards in different subjects like reading and science. I attended Liguori Academy for high school. During those years, I remained an honors student while participating in extracurriculars and holding leadership positions. My senior year, I was able to serve my peers as Student President. I represented school spirit and what it’s like to show Boundless Love. 
+        <p>I grew up in the Philadelphia area. Wasn’t the best experience because I knew there was more for me out there. Growing up, I stayed on top of my work, receiving various awards in different subjects like reading and science. I attended Liguori Academy for high school. During those years, I remained an honors student while participating in extracurriculars and holding leadership positions. My senior year, I was able to serve my peers as Student President. I represented school spirit and what it’s like to show Boundless Love.</p>
         <p>I recently gained the passion to pursue cybersecurity. My high school required that we earn two certifications before graduation. Before then, I had no idea what I wanted to do after high school. My sophomore year, I studied and obtained my TestOut PC Pro certification. This sealed the deal that I would love to do something related to technology. Once senior year came around, I received my CompTIA A+ certification. This then solidified my interest in going into cybersecurity.</p>
-        <p>Currently, I’m an Honors Student at Temple University, studying for my Bachelor of Science in Cybersecurity. I wish to gain a minor in business management or in information technology. Starting Spring 2027, I’ll be marked as the secretary for the Hackers Organization of Temple University. With all that aside, I learned that success comes from trying again no matter how many times you fail. I’m proud to say that I am working hard to gain everything that I want to gain. I’m constantly improving my skills and evolving in my life and as a person!.</p>
+        <p>Currently, I’m an Honors Student at Temple University, studying for my Bachelor of Science in Cybersecurity. I wish to gain a minor in business management or in information technology. Starting Spring 2027, I’ll be marked as the secretary for the Hackers Organization of Temple University. With all that aside, I learned that success comes from trying again no matter how many times you fail. I’m proud to say that I am working hard to gain everything that I want to gain. I’m constantly improving my skills and evolving in my life and as a person!</p>
     </section>
 
     <!-- Skills Section -->
@@ -61,7 +70,7 @@
             <span class="skill-tag">Communication</span>
             <span class="skill-tag">Microsoft Excel</span>
             <span class="skill-tag">Basic Networking</span>
-            <span class="skill-tag">PC Hardware & Troubleshooting</span>
+            <span class="skill-tag">PC Hardware &amp; Troubleshooting</span>
         </div>
     </section>
 
@@ -75,7 +84,7 @@
                 <p class="card-subtitle">Temple University • Philadelphia, PA</p>
                 <p>Honors student taking cybersecurity related courses. Secretary for Hackers Organization of Temple University (HOoT) starting in Spring 2027.</p>
             </div>
-        <div class="info-card">
+            <div class="info-card">
                 <span class="card-meta">2022 - 2026</span>
                 <h3>High School Diploma</h3>
                 <p class="card-subtitle">Liguori Academy • Philadelphia, PA</p>
@@ -92,9 +101,9 @@
                 <h3>Cybersecurity Pre-Apprentice</h3>
                 <p class="exp-meta">WeLovePhilly • July 2026 – August 2026</p>
                 <ul class="exp-list">
-                    <li>• Studied common cybersecurity threats and prevention strategies.</li>
-                    <li>• Developed foundational knowledge of cybersecurity principles and practices.</li>
-                    <li>• Participated in professional development and technical training.</li>
+                    <li>Studied common cybersecurity threats and prevention strategies.</li>
+                    <li>Developed foundational knowledge of cybersecurity principles and practices.</li>
+                    <li>Participated in professional development and technical training.</li>
                 </ul>
             </div>
 
@@ -102,9 +111,9 @@
                 <h3>Customer Service Intern</h3>
                 <p class="exp-meta">Ballers Social Club • November 2025 – December 2025</p>
                 <ul class="exp-list">
-                    <li>• Assisted customers during check-in.</li>
-                    <li>• Answered questions by phone and in person.</li>
-                    <li>• Provided facility tours and excellent customer service.</li>
+                    <li>Assisted customers during check-in.</li>
+                    <li>Answered questions by phone and in person.</li>
+                    <li>Provided facility tours and excellent customer service.</li>
                 </ul>
             </div>
 
@@ -112,9 +121,9 @@
                 <h3>Analyst Intern</h3>
                 <p class="exp-meta">Liguori Academy • November 2024 – December 2024</p>
                 <ul class="exp-list">
-                    <li>• Conducted research and analyzed information for projects.</li>
-                    <li>• Collaborated with team members to complete assignments.</li>
-                    <li>• Presented findings and recommendations.</li>
+                    <li>Conducted research and analyzed information for projects.</li>
+                    <li>Collaborated with team members to complete assignments.</li>
+                    <li>Presented findings and recommendations.</li>
                 </ul>
             </div>
         </div>
@@ -130,11 +139,11 @@
                 <p class="card-subtitle">CompTIA</p>
                 <p>Foundational IT certification covering hardware, troubleshooting, operating systems, and networking essentials.</p>
             </div>
-             <div class="info-card">
+            <div class="info-card">
                 <span class="card-meta">April 2025</span>
                 <h3>TestOut PC Pro</h3>
                 <p class="card-subtitle">TestOut</p>
-                <p>A performance-based IT credential that tested my ability to install, configure, manage, secure, and troubleshoot PC hardware, operating systems, software, basic networks, and devices in simulated environments</p>
+                <p>A performance-based IT credential that tested my ability to install, configure, manage, secure, and troubleshoot PC hardware, operating systems, software, basic networks, and devices in simulated environments.</p>
             </div>
         </div>
     </section>
@@ -193,7 +202,8 @@
         <p>© 2026 Summer. Built and Maintained by Summer using HTML/CSS and Github Pages ♡</p>
         <span class="footer-hint">psst: ↑↑↓↓←→←→ba</span>
     </footer>
-<script>
+
+    <script>
         const progressBar = document.getElementById("scroll-progress");
         const progressLock = document.getElementById("progress-lock");
         const secretBanner = document.getElementById("secret-banner");
