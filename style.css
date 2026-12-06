@@ -531,3 +531,18 @@ footer {
     margin-top: 4rem;
     font-size: 0.9rem;
 }
+/* Subtle Footer Easter Egg Hint */
+.footer-hint {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: rgba(216, 180, 254, 0.35);
+    transition: color 0.25s ease;
+    user-select: none;
+}
+
+.footer-hint:hover {
+    color: var(--accent);
+}
